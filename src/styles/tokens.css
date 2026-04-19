@@ -4,8 +4,8 @@
 
   /* Colors */
   --color-primary: #1F69E3;
-  --color-bg: #f6efe4;
-  --color-text: #2a1e14;
+  --color-bg: #fafafa;
+  --color-text: #111111;
   --color-accent: #1F69E3cc;
 
   /* Typography — M3 type scale */
@@ -28,7 +28,7 @@
   --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
 
   /* Display font (headlines) */
-  --font-display: 'Source Serif Pro', Georgia, serif;
+  --font-display: 'Inter', sans-serif;
 }
 
 h1, h2, h3 { font-family: var(--font-display); }
@@ -49,7 +49,7 @@ html {
 }
 
 body {
-  font-family: 'Source Serif Pro', Georgia, serif;
+  font-family: 'Inter', sans-serif;
   font-size: var(--font-size-base);
   color: var(--color-text);
   background: var(--color-bg);

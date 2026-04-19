@@ -12,8 +12,8 @@
   and site.config.json to LLM – never the full site code
 
 ## Project context
-- Site title: motoinstruktorzy
-- Author: Artur Jeżak @ motoinstruktorzy
+- Site title: Artur Jeżak | motoinstruktorzy.pl
+- Author: Artur Jeżak | motoinstruktorzy.pl
 - Style variant: modular
 - Primary color: #1F69E3
 - Content files:

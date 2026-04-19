@@ -1,4 +1,4 @@
-# motoinstruktorzy
+# Artur Jeżak | motoinstruktorzy.pl
 
 Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka.
 

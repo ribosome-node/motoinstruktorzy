@@ -1,10 +1,10 @@
 {
-  "title": "motoinstruktorzy",
-  "author": "Artur Jeżak @ motoinstruktorzy",
+  "title": "Artur Jeżak | motoinstruktorzy.pl",
+  "author": "Artur Jeżak | motoinstruktorzy.pl",
   "tagline": "Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka.",
-  "description": "Artur Jeżak to instruktor z ponad 20-letnim doświadczeniem — zarówno w nauce jazdy miejskiej, jak i sportowej na torach wyścigowych i enduro. Szkolenia kierowane są do każdego: od kompletnych początkujących, przez osoby chcące doskonalić technikę, po dzieci, młodzież i aktywnych zawodników. Oferta obejmuje naukę jazdy, jazdy doszkalające, intensywne treningi na Pit Bike oraz wyjazdy na tory — krajowe i zagraniczne (Europa: Niemcy, Czechy, Słowacja i inne). Cennik: Pit Bike elektryczny — 450 zł (6 sesji po 15 minut, GAZOO Racing Park). Pit Bike spalinowy w sezonie letnim — 300 zł za 6 sesji po 15 minut (Automobilklub Bemowo) lub 300 zł za 2 godziny jazdy na wynajmowanych maszynach na placu. Pit Bike spalinowy w sezonie zimowym — 350 zł (6 sesji po 15 minut, Pole-Position Janki). Szkolenia motocyklowe, jazdy doszkalające i wyjazdy na tory — cena ustalana indywidualnie w zależności od zakresu, terminu i poziomu zaawansowania. Wymagany strój: treningi Pit Bike wymagają kompletnego stroju motocyklowego wraz z kombinezonem. Na jazdy szkoleniowe na motocyklu obowiązuje kompletny strój motocyklowy — kombinezon niewymagany. Terminy dostępne po wcześniejszym kontakcie telefonicznym — aktualne daty na bieżąco na mediach społecznościowych. Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/",
+  "description": "Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka. Artur Jeżak to instruktor z ponad 20-letnim doświadczeniem — zarówno w nauce jazdy miejskiej, jak i sportowej na torach wyścigowych i enduro. Szkolenia kierowane są do każdego: od kompletnych początkujących, przez osoby chcące doskonalić technikę, po dzieci, młodzież i aktywnych zawodników. Oferta obejmuje naukę jazdy, jazdy doszkalające, intensywne treningi na Pit Bike oraz wyjazdy na tory — krajowe i zagraniczne (Europa: Niemcy, Czechy, Słowacja i inne). Cennik: Pit Bike elektryczny — 450 zł (6 sesji po 15 minut, GAZOO Racing Park). Pit Bike spalinowy w sezonie letnim — 300 zł za 6 sesji po 15 minut (Automobilklub Bemowo) lub 300 zł za 2 godziny jazdy na wynajmowanych maszynach na placu. Pit Bike spalinowy w sezonie zimowym — 350 zł (6 sesji po 15 minut, Pole-Position Janki). Szkolenia motocyklowe, jazdy doszkalające i wyjazdy na tory — cena ustalana indywidualnie w zależności od zakresu, terminu i poziomu zaawansowania. Wymagany strój: treningi Pit Bike wymagają kompletnego stroju motocyklowego wraz z kombinezonem. Na jazdy szkoleniowe na motocyklu obowiązuje kompletny strój motocyklowy — kombinezon niewymagany. Terminy dostępne po wcześniejszym kontakcie telefonicznym — aktualne daty na bieżąco na mediach społecznościowych. Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/",
   "style": "modular",
-  "preset": "journal",
+  "preset": "agency",
   "primaryColor": "#1F69E3",
   "contact": {
     "instagram": "Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/"
@@ -28,7 +28,16 @@
   "imageAltTexts": {
     "hero": "Motorcycle racer leaning into a turn on a racetrack with CR Track Days Moto logo.",
     "avatar": "A person in full motorcycle gear and a helmet sitting on a red Honda motorcycle.",
-    "gallery": "Three men in motorcycle racing gear standing in a pit area near a motorcycle."
+    "/assets/images/gallery-1.png": "A person in motorcycle gear on a small motorbike next to an instructor at an indoor riding track.",
+    "/assets/images/gallery-2.png": "Aerial view of motorcycles and a white van parked on an asphalt surface.",
+    "/assets/images/gallery-3.png": "A group of people, some in motorcycle racing gear, gathered in a pit area near motorcycles.",
+    "/assets/images/gallery-4.png": "A red Honda sport motorcycle parked on a paved area with a stadium in the background under a cloudy sky.",
+    "/assets/images/gallery-5.png": "A person in full riding gear performing a stunt on a small motorcycle on an asphalt track.",
+    "/assets/images/gallery-6.jpg": "A motorcyclist performing a low lean on an indoor track surrounded by tire barriers.",
+    "/assets/images/gallery-7.png": "White and red motorcycles parked in front of a dark transport van in a pit area.",
+    "/assets/images/gallery-8.png": "Several motorcycles parked in a lot with vans and tents under a clear blue sky.",
+    "/assets/images/gallery-9.png": "A person in full motorcycle gear sitting on a red Ducati motorcycle outdoors.",
+    "/assets/images/gallery-10.png": "Three men in motorcycle racing gear standing in a pit area near a motorcycle."
   },
   "githubRepo": "https://github.com/ribosome-node/motoinstruktorzy",
   "generatedAt": "2026-04-19",
