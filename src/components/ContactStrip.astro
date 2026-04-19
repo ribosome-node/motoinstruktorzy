@@ -1,13 +1,11 @@
 ---
-import config from '../../site.config.json';
 import { ui } from '../i18n';
 
 interface Props { lang: 'pl' | 'en' }
 const { lang } = Astro.props;
 const t = ui[lang];
-const c = config.contact || {};
-const email = c.email;
-const phone = c.phone;
+const email = "";
+const phone = "";
 ---
 
 <aside class="contact-strip" aria-label={t.contactStripLabel}>

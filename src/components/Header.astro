@@ -1,5 +1,4 @@
 ---
-import config from '../../site.config.json';
 import { ui } from '../i18n';
 
 interface Props { lang: 'pl' | 'en' }
@@ -9,7 +8,7 @@ const t = ui[lang];
 
 <header class="header">
   <div class="header-inner">
-    <span class="site-name">{config.title}</span>
+    <span class="site-name">motoinstruktorzy</span>
     <nav>
       <a href="#about">{t.navAbout}</a>
       <a href="#offer">{t.navOffer}</a>

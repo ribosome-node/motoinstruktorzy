@@ -15,7 +15,7 @@
 - Site title: motoinstruktorzy
 - Author: Artur Jeżak @ motoinstruktorzy.pl
 - Style variant: modular
-- Primary color: #FF1818
+- Primary color: #314ac4
 - Content files:
   - content/pl/hero.txt → hero (pl)
   - content/pl/about.txt → about (pl)
