@@ -1,16 +1,14 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import siteConfig from '../../../site.config.json';
 import { ui } from '../../i18n';
 
 interface Props { lang: 'pl' | 'en' }
 const { lang } = Astro.props;
 const t = ui[lang];
-const config = siteConfig;
 
-const galleryImages = Array.isArray(config.images.gallery) ? config.images.gallery : [];
-const altTexts = config.imageAltTexts || {};
+const galleryImages: string[] = ["/assets/images/gallery-1.png","/assets/images/gallery-2.png","/assets/images/gallery-3.png","/assets/images/gallery-4.png","/assets/images/gallery-5.png","/assets/images/gallery-6.jpg","/assets/images/gallery-7.png","/assets/images/gallery-8.png","/assets/images/gallery-9.png","/assets/images/gallery-10.png"];
+const altTexts: Record<string, string> = {"hero":"Motorcycle racer leaning into a turn on a racetrack with CR Track Days Moto logo.","avatar":"A person in full motorcycle gear and a helmet sitting on a red Honda motorcycle.","gallery":"Three men in motorcycle racing gear standing in a pit area near a motorcycle."};
 
 let galleryText = '';
 try {

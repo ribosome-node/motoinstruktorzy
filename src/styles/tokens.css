@@ -3,10 +3,10 @@
   --grid: 8px;
 
   /* Colors */
-  --color-primary: #314ac4;
+  --color-primary: #1F69E3;
   --color-bg: #f6efe4;
   --color-text: #2a1e14;
-  --color-accent: #314ac4cc;
+  --color-accent: #1F69E3cc;
 
   /* Typography — M3 type scale */
   --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
