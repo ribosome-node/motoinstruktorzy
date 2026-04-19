@@ -13,7 +13,7 @@
 
 ## Project context
 - Site title: motoinstruktorzy
-- Author: Artur Jeżak @ motoinstruktorzy.pl
+- Author: Artur Jeżak @ motoinstruktorzy
 - Style variant: modular
 - Primary color: #1F69E3
 - Content files:
