@@ -10,161 +10,68 @@ const t = ui[lang];
 const config = siteConfig;
 
 const heroContent = fs.readFileSync(path.join(process.cwd(), 'content', lang, 'hero.txt'), 'utf-8');
-const lines = heroContent.split('\n').filter(Boolean);
-const headline = lines[0] || '';
-const rest = lines.slice(1).join(' ');
 ---
 
 <section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-placeholder"><!-- placeholder: replace with hero image --></div>
-    <div class="hero-overlay"></div>
-  </div>
-  <div class="hero-content">
-    <p class="hero-eyebrow exp-light">{config.author}</p>
-    <h1 class="exp-display">{headline}</h1>
-    {rest && <p class="hero-sub">{rest}</p>}
-    <div class="hero-actions">
-      <a href="#contact" class="exp-cta">{t.heroCtaPrimary}</a>
-      <a href="#about" class="exp-cta-ghost">{t.heroCtaSecondary}</a>
+  <div class="hero-grid">
+    <div class="hero-content">
+      {heroContent.split('\n').map((line: string) => line ? <p>{line}</p> : <br />)}
     </div>
-  </div>
-  <div class="hero-scroll-hint">
-    <span>{t.scrollHint}</span>
-    <div class="scroll-line"></div>
+    <div class="hero-visual">
+      <img src={`${import.meta.env.BASE_URL}${config.images.hero}`} alt={`${config.imageAltTexts?.hero || t.heroAlt}`} class="hero-image sf-parallax-slow" />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-end;
-    padding: calc(var(--grid) * 10) var(--container-pad) calc(var(--grid) * 10);
-    overflow: hidden;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--spacing-section) var(--container-pad);
+    scroll-snap-align: start;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .hero-bg .hero-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 55%, transparent) 40%,
-      color-mix(in srgb, var(--color-bg) 20%, transparent) 100%
-    );
-  }
-  .hero-bg .hero-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--color-primary), #000);
-    opacity: 0.6;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-component);
+    align-items: center;
   }
   .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 70vw;
+    animation: fadeInUp 0.6s ease-out;
   }
-  .hero-eyebrow {
-    font-size: 0.875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: calc(var(--grid) * 2);
-  }
-  .hero-content h1 {
-    color: #fff;
-    margin-bottom: calc(var(--grid) * 3);
-  }
-  .hero-sub {
-    font-size: var(--font-size-lg);
-    font-weight: 400;
-    color: rgba(255,255,255,0.75);
-    max-width: 48ch;
-    line-height: 1.6;
-    margin-bottom: calc(var(--grid) * 5);
-  }
-  .hero-actions {
-    display: flex;
-    gap: calc(var(--grid) * 2);
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .exp-cta-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    min-width: 120px;
-    padding: 0 calc(var(--grid) * 4);
-    background: transparent;
-    color: #fff;
-    font-family: inherit;
-    font-size: var(--font-size-title);
+  .hero-content p:first-child {
+    font-size: var(--font-size-xl);
     font-weight: 700;
-    letter-spacing: 0.01em;
-    border: 2px solid rgba(255,255,255,0.5);
-    border-radius: calc(var(--grid) * 7);
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
   }
-  .exp-cta-ghost:hover {
-    border-color: #fff;
-    background: rgba(255,255,255,0.08);
-    text-decoration: none;
+  .hero-visual {
+    animation: fadeInUp 0.6s ease-out 0.15s backwards;
   }
-  .hero-scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    right: 3rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    z-index: 1;
-  }
-  .hero-scroll-hint span {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-  }
-  .scroll-line {
-    width: 1px;
-    height: 3rem;
-    background: rgba(255,255,255,0.2);
-    position: relative;
-    overflow: hidden;
-  }
-  .scroll-line::after {
-    content: '';
-    position: absolute;
-    top: -100%;
+  .hero-image {
     width: 100%;
-    height: 100%;
-    background: var(--color-primary);
-    animation: scrollDown 2s ease-in-out infinite;
+    height: auto;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
   }
-  @keyframes scrollDown {
-    to { top: 100%; }
+  .hero-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @media (max-width: 768px) {
-    .hero {
-      padding: calc(var(--grid) * 10) calc(var(--grid) * 2) calc(var(--grid) * 8);
+    .hero-grid {
+      grid-template-columns: 1fr;
     }
-    .hero-content { max-width: 100%; }
-    .hero-scroll-hint { display: none; }
   }
 </style>

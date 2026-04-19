@@ -13,8 +13,8 @@
 
 ## Project context
 - Site title: motoinstruktorzy
-- Author: Artur Jeżak
-- Style variant: expressive
+- Author: Artur Jeżak @ motoinstruktorzy.pl
+- Style variant: modular
 - Primary color: #FF1818
 - Content files:
   - content/pl/hero.txt → hero (pl)

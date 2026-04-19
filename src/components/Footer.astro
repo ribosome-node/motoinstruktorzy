@@ -1,22 +1,32 @@
 ---
 import config from '../../site.config.json';
+import { ui } from '../i18n';
+
+interface Props { lang: 'pl' | 'en' }
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
 
 <footer class="footer">
   <div class="footer-inner">
-    <span class="exp-light">&copy; 2026 {config.author}</span>
+    <p>&copy; 2026 {config.author}. {t.footerRights}</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding: var(--container-pad);
+    padding: 2rem 0;
+    border-top: 1px solid #eee;
+    margin-top: var(--spacing-section);
     text-align: center;
   }
-  .footer span {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(240,240,240,0.3);
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+  }
+  .footer p {
+    font-size: 0.85rem;
+    color: #888;
   }
 </style>

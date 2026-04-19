@@ -16,33 +16,30 @@ const body = lines.slice(1);
 
 {raw && (
 <section class="sec-offer" id="offer">
-  <div class="sec-outer exp-reveal">
-    <div class="sec-layout exp-surface">
-      <div class="sec-label"><span class="sec-tag">{t.offerTag || 'Offer'}</span></div>
-      <div class="sec-body exp-slide-left">
-        <h2 class="exp-headline sec-head">{headline}</h2>
-        {body.map((line: string) => <p class="sec-line">{line}</p>)}
-      </div>
-    </div>
+  <div class="sec-card sf-reveal-up">
+    <h2>{headline}</h2>
+    {body.map((line: string) => <p>{line}</p>)}
   </div>
 </section>
 )}
 
 <style>
-  .sec-offer { padding: clamp(80px, 12vw, 140px) var(--container-pad); }
-  .sec-outer { max-width: var(--container-max); margin: 0 auto; }
-  .sec-layout { display: grid; grid-template-columns: 180px 1fr; gap: calc(var(--grid) * 6); align-items: start; }
-  .sec-tag {
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--color-primary); display: inline-block;
-    padding: calc(var(--grid) * 0.5) calc(var(--grid) * 1.5);
-    background: color-mix(in srgb, var(--color-primary) 15%, transparent);
-    border-radius: calc(var(--grid) * 0.5);
+  .sec-offer {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--spacing-section) var(--container-pad);
+    scroll-snap-align: start;
   }
-  .sec-head { color: #fff; margin-bottom: calc(var(--grid) * 3); }
-  .sec-line { margin-bottom: calc(var(--grid) * 1.5); color: rgba(240,240,240,0.75); line-height: 1.7; }
-  @media (max-width: 768px) {
-    .sec-offer { padding: calc(var(--grid) * 8) var(--container-pad); }
-    .sec-layout { grid-template-columns: 1fr; gap: calc(var(--grid) * 3); }
+  .sec-card {
+    background: white;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: calc(var(--grid) * 4);
   }
+  h2 {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+  .sec-card p { margin-bottom: 0.75rem; color: #555; }
 </style>

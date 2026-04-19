@@ -1,7 +1,6 @@
 ---
 import config from '../../site.config.json';
 import { ui } from '../i18n';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 
 interface Props { lang: 'pl' | 'en' }
 const { lang } = Astro.props;
@@ -10,31 +9,31 @@ const t = ui[lang];
 
 <header class="header">
   <div class="header-inner">
-    <span class="site-name exp-display">{config.title}</span>
+    <span class="site-name">{config.title}</span>
     <nav>
       <a href="#about">{t.navAbout}</a>
       <a href="#offer">{t.navOffer}</a>
       <a href="#gallery">{t.navGallery}</a>
       <a href="#contact">{t.navContact}</a>
     {lang === 'pl'
-      ? <a href={getRelativeLocaleUrl('en', '/')} class="lang-switch" aria-label="Switch to English">EN</a>
-      : <a href={getRelativeLocaleUrl('pl', '/')} class="lang-switch" aria-label="Przełącz na polski">PL</a>}
+      ? <a href="en/" class="lang-switch" aria-label="Switch to English">EN</a>
+      : <a href="../" class="lang-switch" aria-label="Przełącz na polski">PL</a>}
     </nav>
   </div>
 </header>
 
 <style>
   .header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     z-index: 100;
-    padding: 1.5rem 0;
-    mix-blend-mode: difference;
+    background: var(--color-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 1rem 0;
   }
   .header-inner {
-    max-width: 100%;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 var(--container-pad);
     display: flex;
@@ -42,42 +41,25 @@ const t = ui[lang];
     align-items: center;
   }
   .site-name {
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: #fff;
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
   }
   .logo {
-    height: 2rem;
+    height: 2.5rem;
     width: auto;
-    filter: invert(1);
   }
   nav {
     display: flex;
-    gap: calc(var(--grid) * 3);
+    gap: var(--spacing-component);
   }
   nav a {
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    min-height: 48px;
-    padding: 0 calc(var(--grid) * 1.5);
-    border-radius: calc(var(--grid) * 6);
-    transition: background 0.2s, opacity 0.2s;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
   }
   nav a:hover {
-    background: rgba(255,255,255,0.1);
-    opacity: 1;
-    text-decoration: none;
-  }
-  .lang-switch {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    border: 1px solid rgba(255,255,255,0.4);
-    padding: 0 calc(var(--grid) * 1.5) !important;
-    min-height: 40px !important;
+    color: var(--color-primary);
   }
 </style>
