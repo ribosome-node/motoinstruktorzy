@@ -1,0 +1,22 @@
+---
+import config from '../../site.config.json';
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="exp-light">&copy; 2026 {config.author}</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--container-pad);
+    text-align: center;
+  }
+  .footer span {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(240,240,240,0.3);
+  }
+</style>

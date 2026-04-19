@@ -1,0 +1,38 @@
+{
+  "title": "motoinstruktorzy",
+  "author": "Artur Jeżak",
+  "tagline": "Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka.",
+  "description": "Oferujemy profesjonalne szkolenia motocyklowe, naukę jazdy oraz jazdy doszkalające dla wszystkich poziomów zaawansowania - zarówno dla amatorów jak i zawodników. Nasza oferta obejmuje: szkolenia motocyklowe, naukę jazdy, jazdy doszkalające, intensywne treningi na Pit Bike oraz organizację wyjazdów krajowych i zagranicznych na profesjonalne tory. Pit Bike elektryczny - 450 zł (6 sesji po 15 minut każda na terenie GAZOO Racing Park). Pit Bike spalinowy - 300 zł (na terenie Automobilklub Bemowo). Szkolenia specjalistyczne, jazdy doszkalające oraz wyjazdy na tory krajowe i zagraniczne - cena indywidualnie ustalana w zależności od zakresu usługi, terminu oraz poziomu zaawansowania uczestnika. Terminy szkoleń do ustalenia po wcześniejszym kontakcie telefonicznym. Dostępne daty i aktualne informacje o możliwościach rezerwacji regularnie komunikowane na naszych mediach społecznościowych. Zainteresowanych szkoleniami zapraszamy do kontaktu: rezerwacja telefoniczna pod numerem 602 600 710. Instruktor i trener: Artur Jeżak. Śledź nas na Facebooku: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ oraz Instagramie: https://www.instagram.com/motoinstruktorzy.pl/",
+  "style": "expressive",
+  "preset": "clinic",
+  "primaryColor": "#FF1818",
+  "contact": {
+    "phone": "+48602600710",
+    "facebook": "https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/",
+    "instagram": "https://www.instagram.com/motoinstruktorzy.pl/"
+  },
+  "images": {
+    "avatar": "/assets/images/avatar.png",
+    "gallery": [
+      "/assets/images/gallery-1.png",
+      "/assets/images/gallery-2.png",
+      "/assets/images/gallery-3.png",
+      "/assets/images/gallery-4.png",
+      "/assets/images/gallery-5.png",
+      "/assets/images/gallery-6.jpg",
+      "/assets/images/gallery-7.png",
+      "/assets/images/gallery-8.png",
+      "/assets/images/gallery-9.png",
+      "/assets/images/gallery-10.jpg",
+      "/assets/images/gallery-11.png"
+    ]
+  },
+  "imageAltTexts": {
+    "avatar": "A person in a motorcycle helmet and riding gear on a red Honda motorcycle.",
+    "gallery": "Three men in motorcycle racing gear standing in a pit area near a motorcycle."
+  },
+  "githubRepo": "https://github.com/ribosome-node/motoinstruktorzy",
+  "generatedAt": "2026-04-19",
+  "model": "claude-code",
+  "languages": "both"
+}

@@ -1,0 +1,266 @@
+:root {
+  /* ─── 8px base grid ─── */
+  --grid: 8px;
+
+  /* Colors */
+  --color-primary: #FF1818;
+  --color-bg: #f4f7f6;
+  --color-text: #132626;
+  --color-accent: #FF1818cc;
+
+  /* Typography — M3 type scale */
+  --font-size-base: 1rem;
+  --font-size-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.375rem);
+  --font-size-xl: clamp(2rem, 4vw, 2.25rem);
+  --font-size-display: clamp(2.5rem, 8vw, 3.5625rem);
+  --font-size-headline: clamp(1.75rem, 4vw, 2rem);
+  --font-size-title: clamp(1.25rem, 2.5vw, 1.375rem);
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-pad: clamp(16px, 5vw, 48px);
+
+  /* Spacing — multiples of 8px, fluid */
+  --spacing-section: 0px;
+  --spacing-component: clamp(16px, 3vw, 32px);
+  --spacing-gap: clamp(16px, 3vw, 32px);
+
+  /* Cards */
+  --radius-card: 0;
+  --shadow-card: none;
+
+  /* Display font (headlines) */
+  --font-display: 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3 { font-family: var(--font-display); }
+
+/* ─── Reset ─── */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Interactive targets: min 48px (M3) ─── */
+
+a, button, input, select, textarea,
+[role="button"] {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ─── Images: aspect-ratio + cover ─── */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ─── Scroll-driven reveal (all styles) ─── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .sf-reveal-up {
+      opacity: 0;
+      transform: translateY(2rem);
+      animation: sfRevealUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .sf-reveal-fade {
+      opacity: 0;
+      animation: sfRevealFade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    .sf-parallax-slow {
+      animation: sfParallaxSlow linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .sf-reveal-up, .sf-reveal-fade { opacity: 1; transform: none; }
+    .sf-parallax-slow { transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-reveal-up, .sf-reveal-fade, .sf-parallax-slow { opacity: 1; transform: none; animation: none; }
+}
+
+@keyframes sfRevealUp   { to { opacity: 1; transform: translateY(0); } }
+@keyframes sfRevealFade { to { opacity: 1; } }
+@keyframes sfParallaxSlow { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+
+/* ─── Expressive: scroll-driven animations ─── */
+
+@supports (animation-timeline: scroll()) {
+  .exp-reveal {
+    opacity: 0;
+    transform: translateY(4rem);
+    animation: expReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  .exp-slide-left {
+    opacity: 0;
+    transform: translateX(6rem);
+    animation: expSlideLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+
+  .exp-slide-right {
+    opacity: 0;
+    transform: translateX(-6rem);
+    animation: expSlideRight linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+
+  .exp-scale {
+    scale: 0.85;
+    opacity: 0;
+    animation: expScale linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* Fallback for browsers without scroll-driven animations */
+@supports not (animation-timeline: scroll()) {
+  .exp-reveal, .exp-slide-left, .exp-slide-right, .exp-scale {
+    opacity: 1;
+    transform: none;
+    scale: 1;
+  }
+}
+
+@keyframes expReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes expSlideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes expSlideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes expScale {
+  to { opacity: 1; scale: 1; }
+}
+
+/* ─── M3 Expressive type roles ─── */
+
+/* Display Large — 57px, bold, tight tracking */
+.exp-display {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wght' 800, 'wdth' 100;
+}
+
+/* Headline Large — 32px, bold */
+.exp-headline {
+  font-size: var(--font-size-headline);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'wght' 700;
+}
+
+/* Title Medium */
+.exp-title {
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Body subtle / label */
+.exp-light {
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+/* ─── M3 Expressive CTA button ─── */
+
+.exp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 120px;
+  padding: 0 calc(var(--grid) * 4);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: calc(var(--grid) * 7);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+.exp-cta:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  text-decoration: none;
+}
+.exp-cta:active {
+  transform: translateY(0);
+}
+
+/* ─── M3 contrasting surface card ─── */
+
+.exp-surface {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: calc(var(--grid) * 3);
+  padding: calc(var(--grid) * 4);
+}
+
+.exp-surface-accent {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  border-radius: calc(var(--grid) * 3);
+  padding: calc(var(--grid) * 4);
+}

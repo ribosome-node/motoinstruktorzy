@@ -1,0 +1,123 @@
+---
+import config from '../../site.config.json';
+import { ui } from '../i18n';
+
+const c = (config.contact || {}) as Record<string, string | undefined>;
+
+function href(kind: string, v: string): string {
+  const val = v.trim();
+  if (kind === 'email') return val.startsWith('mailto:') ? val : `mailto:${val}`;
+  if (kind === 'phone') return val.startsWith('tel:') ? val : `tel:${val.replace(/\s+/g, '')}`;
+  if (val.startsWith('http')) return val;
+  if (kind === 'github')    return `https://github.com/${val.replace(/^@/, '')}`;
+  if (kind === 'twitter')   return `https://twitter.com/${val.replace(/^@/, '')}`;
+  if (kind === 'linkedin')  return `https://linkedin.com/in/${val.replace(/^@/, '')}`;
+  if (kind === 'instagram') return `https://instagram.com/${val.replace(/^@/, '')}`;
+  if (kind === 'facebook')  return `https://facebook.com/${val.replace(/^@/, '')}`;
+  return val;
+}
+
+const LABEL_KEYS: Record<string, string> = {
+  email: 'socialEmail',
+  phone: 'socialPhone',
+  github: 'socialGithub',
+  twitter: 'socialTwitter',
+  linkedin: 'socialLinkedin',
+  instagram: 'socialInstagram',
+  facebook: 'socialFacebook',
+  website: 'socialWebsite',
+};
+
+const ORDER = ['email', 'phone', 'github', 'twitter', 'linkedin', 'instagram', 'facebook', 'website'] as const;
+type Kind = typeof ORDER[number];
+const links = ORDER
+  .filter((k: Kind) => c[k])
+  .map((k: Kind) => ({ kind: k, href: href(k, c[k] as string) }));
+
+interface Props { lang: 'pl' | 'en'; size?: number }
+const { lang, size = 22 } = Astro.props;
+const t = ui[lang];
+const labelFor = (kind: string) => (t as Record<string, string>)[LABEL_KEYS[kind]] || kind;
+---
+
+<ul class="social-icons" role="list">
+  {links.map((l) => (
+    <li>
+      <a href={l.href} aria-label={labelFor(l.kind)} title={labelFor(l.kind)} target={l.kind === 'email' || l.kind === 'phone' ? undefined : '_blank'} rel="noopener noreferrer">
+        {l.kind === 'email' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+        )}
+        {l.kind === 'phone' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.89.7 2.78a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.44c.9.33 1.82.57 2.78.7a2 2 0 0 1 1.72 2z"></path>
+          </svg>
+        )}
+        {l.kind === 'github' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.69 5.54.69 11.81c0 5 3.24 9.23 7.74 10.72.57.1.78-.25.78-.55v-2.1c-3.15.68-3.8-1.36-3.8-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.52-.28-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.05-.12-.28-.51-1.44.11-3.01 0 0 .96-.3 3.14 1.16.91-.25 1.88-.38 2.85-.39.97 0 1.94.14 2.85.39 2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.01.73.8 1.17 1.8 1.17 3.05 0 4.36-2.66 5.32-5.19 5.6.41.35.78 1.04.78 2.1v3.11c0 .3.2.66.79.55 4.5-1.5 7.73-5.72 7.73-10.71C23.31 5.54 18.27.5 12 .5z"></path>
+          </svg>
+        )}
+        {l.kind === 'twitter' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        )}
+        {l.kind === 'linkedin' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.15 1.45-2.15 2.95v5.67H9.32V9h3.42v1.56h.05c.48-.9 1.64-1.86 3.37-1.86 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path>
+          </svg>
+        )}
+        {l.kind === 'instagram' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        )}
+        {l.kind === 'facebook' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.68 0H1.32C.59 0 0 .58 0 1.3v21.4C0 23.42.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.9-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.1c.73 0 1.32-.58 1.32-1.3V1.3C24 .58 23.41 0 22.68 0z"></path>
+          </svg>
+        )}
+        {l.kind === 'website' && (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social-icons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--grid) * 1.5);
+  }
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  .social-icons a:hover {
+    background: var(--color-primary);
+    color: #fff;
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import config from '../../site.config.json';
+import { ui } from '../i18n';
+
+interface Props { lang: 'pl' | 'en' }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = config.contact || {};
+const email = c.email;
+const phone = c.phone;
+---
+
+<aside class="contact-strip" aria-label={t.contactStripLabel}>
+  <div class="strip-inner">
+    <span class="strip-label">{t.contactStripLabel}</span>
+    <div class="strip-links">
+      {email && <a href={`mailto:${email}`} class="strip-link">{email}</a>}
+      {phone && <a href={`tel:${phone.replace(/\s+/g, '')}`} class="strip-link">{phone}</a>}
+    </div>
+    <a href="#contact" class="strip-cta">{t.contactStripCta} →</a>
+  </div>
+</aside>
+
+<style>
+  .contact-strip {
+    background: rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: calc(var(--grid) * 1.5) var(--container-pad);
+  }
+  .strip-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--grid) * 3);
+    flex-wrap: wrap;
+  }
+  .strip-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  .strip-links {
+    display: flex;
+    gap: calc(var(--grid) * 3);
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  .strip-link {
+    color: rgba(240,240,240,0.85);
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .strip-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  .strip-cta {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .strip-inner { gap: calc(var(--grid) * 1.5); }
+    .strip-links { width: 100%; }
+  }
+</style>

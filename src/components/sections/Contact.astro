@@ -1,0 +1,76 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { ui } from '../../i18n';
+import SocialIcons from '../SocialIcons.astro';
+
+interface Props { lang: 'pl' | 'en' }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const contactContent = fs.readFileSync(path.join(process.cwd(), 'content', lang, 'contact.txt'), 'utf-8');
+---
+
+<section class="contact" id="contact">
+  <div class="contact-outer exp-reveal">
+    <div class="contact-layout exp-surface-accent">
+      <div class="contact-left">
+        <h2 class="exp-display contact-headline" set:html={t.contactHeadlineBig}></h2>
+        
+      </div>
+      <div class="contact-details exp-slide-left">
+        <p class="contact-intro exp-title">{t.contactIntro}</p>
+        {contactContent.split('\n').map((line: string) => line ? <p class="contact-line">{line}</p> : null)}
+        <div class="contact-socials"><SocialIcons lang={lang} /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: clamp(80px, 12vw, 140px) var(--container-pad);
+    position: relative;
+  }
+  .contact-outer {
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--grid) * 8);
+    align-items: start;
+  }
+  .contact-headline {
+    color: var(--color-primary);
+    line-height: 0.9;
+    margin-bottom: calc(var(--grid) * 5);
+  }
+  .contact-cta {
+    margin-top: 0;
+  }
+  .contact-intro {
+    color: rgba(240,240,240,0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: calc(var(--grid) * 3);
+  }
+  .contact-line {
+    margin-bottom: calc(var(--grid) * 1.5);
+    color: rgba(240,240,240,0.8);
+    line-height: 1.7;
+    font-size: var(--font-size-base);
+  }
+  .contact-socials { margin-top: calc(var(--grid) * 3); }
+
+  @media (max-width: 768px) {
+    .contact { padding: calc(var(--grid) * 8) var(--container-pad); }
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: calc(var(--grid) * 4);
+    }
+  }
+</style>
