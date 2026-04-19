@@ -2,16 +2,18 @@
   "title": "Artur Jeżak | motoinstruktorzy.pl",
   "author": "Artur Jeżak | motoinstruktorzy.pl",
   "tagline": "Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka.",
-  "description": "Strona zawiera kompleksową ofertę profesjonalnych szkoleń motocyklowych i pit bike'owych z informacją o cenach, lokalizacjach, terminach rezerwacji oraz danych kontaktowych instruktora Artura Jeżaka. Artur Jeżak to instruktor z ponad 20-letnim doświadczeniem — zarówno w nauce jazdy miejskiej, jak i sportowej na torach wyścigowych i enduro. Szkolenia kierowane są do każdego: od kompletnych początkujących, przez osoby chcące doskonalić technikę, po dzieci, młodzież i aktywnych zawodników. Oferta obejmuje naukę jazdy, jazdy doszkalające, intensywne treningi na Pit Bike oraz wyjazdy na tory — krajowe i zagraniczne (Europa: Niemcy, Czechy, Słowacja i inne). Cennik: Pit Bike elektryczny — 450 zł (6 sesji po 15 minut, GAZOO Racing Park). Pit Bike spalinowy w sezonie letnim — 300 zł za 6 sesji po 15 minut (Automobilklub Bemowo) lub 300 zł za 2 godziny jazdy na wynajmowanych maszynach na placu. Pit Bike spalinowy w sezonie zimowym — 350 zł (6 sesji po 15 minut, Pole-Position Janki). Szkolenia motocyklowe, jazdy doszkalające i wyjazdy na tory — cena ustalana indywidualnie w zależności od zakresu, terminu i poziomu zaawansowania. Wymagany strój: treningi Pit Bike wymagają kompletnego stroju motocyklowego wraz z kombinezonem. Na jazdy szkoleniowe na motocyklu obowiązuje kompletny strój motocyklowy — kombinezon niewymagany. Terminy dostępne po wcześniejszym kontakcie telefonicznym — aktualne daty na bieżąco na mediach społecznościowych. Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/",
+  "description": "Artur Jeżak to instruktor z ponad 20-letnim doświadczeniem — zarówno w nauce jazdy miejskiej, jak i sportowej na torach wyścigowych i enduro. Szkolenia kierowane są do każdego: od kompletnych początkujących, przez osoby chcące doskonalić technikę, po dzieci, młodzież i aktywnych zawodników. Oferta obejmuje naukę jazdy, jazdy doszkalające, intensywne treningi na Pit Bike oraz wyjazdy na tory — krajowe i zagraniczne (Europa: Niemcy, Czechy, Słowacja i inne). Cennik: Pit Bike elektryczny — 450 zł (6 sesji po 15 minut, GAZOO Racing Park). Pit Bike spalinowy w sezonie letnim — 300 zł za 6 sesji po 15 minut (Automobilklub Bemowo) lub 300 zł za 2 godziny jazdy na wynajmowanych maszynach na placu. Pit Bike spalinowy w sezonie zimowym — 350 zł (6 sesji po 15 minut, Pole-Position Janki). Szkolenia motocyklowe, jazdy doszkalające i wyjazdy na tory — cena ustalana indywidualnie w zależności od zakresu, terminu i poziomu zaawansowania. Wymagany strój: treningi Pit Bike wymagają kompletnego stroju motocyklowego wraz z kombinezonem. Na jazdy szkoleniowe na motocyklu obowiązuje kompletny strój motocyklowy — kombinezon niewymagany. Terminy dostępne po wcześniejszym kontakcie telefonicznym — aktualne daty na bieżąco na mediach społecznościowych. Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/",
   "style": "modular",
   "preset": "agency",
   "primaryColor": "#1F69E3",
   "contact": {
-    "instagram": "Rezerwacja: 602 600 710. Facebook: https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/ Instagram: https://www.instagram.com/motoinstruktorzy.pl/"
+    "website": "Rezerwacja: +48602600710",
+    "facebook": "https://www.facebook.com/PitBikeszkoleniatreninginaukatechnikajazdymotocykl/",
+    "instagram": "https://www.instagram.com/motoinstruktorzy.pl/"
   },
   "images": {
-    "hero": "/assets/images/hero.jpg",
-    "avatar": "/assets/images/avatar.png",
+    "hero": "assets/images/hero.jpg",
+    "avatar": "assets/images/avatar.png",
     "gallery": [
       "/assets/images/gallery-1.png",
       "/assets/images/gallery-2.png",

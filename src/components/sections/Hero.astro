@@ -16,7 +16,7 @@ const heroContent = fs.readFileSync(path.join(process.cwd(), 'content', lang, 'h
       {heroContent.split('\n').map((line: string) => line ? <p>{line}</p> : <br />)}
     </div>
     <div class="hero-visual">
-      <img src={`${import.meta.env.BASE_URL}/assets/images/hero.jpg`} alt="Motorcycle racer leaning into a turn on a racetrack with CR Track Days Moto logo." class="hero-image sf-parallax-slow" />
+      <img src={`${import.meta.env.BASE_URL}assets/images/hero.jpg`} alt="Motorcycle racer leaning into a turn on a racetrack with CR Track Days Moto logo." class="hero-image sf-parallax-slow" />
     </div>
   </div>
 </section>
